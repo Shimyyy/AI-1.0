@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Task Force</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+        .container {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            margin: 1rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        .use-case {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .use-case:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        header h1 {
+            font-family: 'Trebuchet MS', sans-serif;
+            letter-spacing: 1px;
+        }
+        .toggle-mode:hover {
+            background-color: #2c3e50;
+        }
+        button:hover {
+            background-color: #1c6391 !important;
+        }
+    
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f2f5f9; color: #333; }
+        header { background: #2c3e50; color: white; padding: 1rem; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        .container { padding: 1rem 2rem; }
+        .search-box { text-align: center; margin: 20px 0; }
+        input[type="text"] { width: 60%; padding: 10px; font-size: 1rem; border-radius: 6px; border: 1px solid #ccc; }
+        .topic { background: #e3f2fd; margin: 20px 0; padding: 15px; border-radius: 10px; }
+        .use-case { background: #fff; margin: 10px 0; padding: 15px; border-left: 5px solid #3498db; border-radius: 8px; box-shadow: 0 3px 6px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+        .use-case h3 { margin: 0; color: #1abc9c; cursor: pointer; }
+        .use-case-content { display: none; padding-top: 10px; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+        .scroll-indicator { height: 5px; background: #3498db; position: fixed; top: 0; left: 0; width: 0%; z-index: 1000; }
+        .dark-mode { background: #1e1e2f; color: #e0e0e0; }
+        .dark-mode .use-case { background: #2c2c3d; border-left-color: #9b59b6; }
+        .dark-mode .topic { background: #2e3b4e; }
+        .toggle-mode { position: fixed; top: 10px; right: 15px; background: #34495e; color: white; padding: 8px 10px; border-radius: 5px; cursor: pointer; z-index: 1100; }
+        @media (max-width: 768px) { input[type="text"] { width: 90%; } }
+    </style>
+</head>
+<body>
+<div class="scroll-indicator" id="scrollBar"></div>
+<div class="toggle-mode" onclick="toggleDarkMode()">
+    <i class="fas fa-moon"></i> Toggle Dark Mode
+</div>
+<header>
+    <h1><i class="fas fa-robot"></i> AI Task Force</h1>
+</header>
+<div class="container">
+
+<div class="members" style="margin-top: 40px;">
+    <button onclick="toggleMembers()" style="
+        background: #2980b9; 
+        color: white; 
+        padding: 10px 20px; 
+        border: none; 
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;">
+        👥 AI Task Force Members
+    </button>
+    <div id="memberList" style="display: none; margin-top: 20px;">
+        <ul style="list-style: none; padding-left: 0; font-size: 1rem;">
+<li><i class="fas fa-user"></i> Krishna Kumar</li>
+<li><i class="fas fa-user"></i> Shehan Nanayakkara</li>
+<li><i class="fas fa-user"></i> Dinesh Rajantha</li>
+<li><i class="fas fa-user"></i> Abhishek Fernando</li>
+<li><i class="fas fa-user"></i> Yohan Shimalka</li>
+<li><i class="fas fa-user"></i> Thamindu Senanayake</li>
+<li><i class="fas fa-user"></i> Vinay Venkatesh</li>
+<li><i class="fas fa-user"></i> Aaqib Manzoor</li>
+<li><i class="fas fa-user"></i> Saugat Shaw</li>
+
+        </ul>
+    </div>
+</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search use cases, tools, or owners...">
+    </div>
+<div class="topic"><h2><i class="fas fa-lightbulb"></i> Virtual IT Assistant </h2>
+        <div class="use-case" data-keywords="AI-Powered Virtual IT Assistant Deploy a chatbot or voice assistant that handles routine IT queries such as password resets, VPN issues, email access, printer configurations, etc. Step-by-Step Guide (No-Code / Low-Code)<br> Step 1: Get Access to Azure OpenAI<br>Go to the Azure portal: https://portal.azure.com<br>Create an Azure OpenAI resource<br>Select the ChatGPT model (like gpt-35-turbo or gpt-4)<br>You'll receive an endpoint + API key for using it in apps<br>If your organization already has access to Azure OpenAI via Microsoft, this setup may already be in place.<br> Step 2: Create a Bot in Power Virtual Agents (Copilot Studio)<br>Go to https://powervirtualagents.microsoft.com<br>Click Create Bot<br>Give it a name like “IT Help Assistant”<br>This tool lets you create conversational flows like:<br>“I forgot my password” → Bot offers reset guide → Escalates if needed<br> Step 3: Add ChatGPT via Azure<br>Inside Power Virtual Agents, go to “Plugins” or “Skills”<br>Create a new Custom API Call<br>Paste your Azure OpenAI API endpoint and key<br>Tell the chatbot: “If user asks a general question, send it to ChatGPT and return the answer”<br> This allows your bot to use ChatGPT for natural, human-like responses — for example:<br>“What’s the best way to set up my VPN at home?”<br>Step 4: Connect Backend Systems (Optional)<br>Use Power Automate to:<br>Trigger a password reset<br>Open a support ticket<br>Send an email<br>No code needed — just drag-and-drop logic.<br>Step 5: Deploy to Microsoft Teams<br>Go to the Publish tab in Power Virtual Agents<br>Click Microsoft Teams Integration<br>Choose who can access the bot (all users or specific teams) Reduces first-level support ticket volume by up to 40–60%. Microsoft Power Virtual Agents - AI Chatbot Platforms
+Microsoft Power Automate
+Azure Logic Apps
+Microsoft Teams
+Microsoft Azure Bot Framework
+Azure Cognitive Services (for language/sentiment) Vinay Venkatesh">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> AI-Powered Virtual IT Assistant</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Deploy a chatbot or voice assistant that handles routine IT queries such as password resets, VPN issues, email access, printer configurations, etc.</p>
+                <p><strong>AI Solution:</strong></p><p>Step-by-Step Guide (No-Code / Low-Code)<br> Step 1: Get Access to Azure OpenAI<br>Go to the Azure portal: https://portal.azure.com<br>Create an Azure OpenAI resource<br>Select the ChatGPT model (like gpt-35-turbo or gpt-4)<br>You'll receive an endpoint + API key for using it in apps<br>If your organization already has access to Azure OpenAI via Microsoft, this setup may already be in place.<br> Step 2: Create a Bot in Power Virtual Agents (Copilot Studio)<br>Go to https://powervirtualagents.microsoft.com<br>Click Create Bot<br>Give it a name like “IT Help Assistant”<br>This tool lets you create conversational flows like:<br>“I forgot my password” → Bot offers reset guide → Escalates if needed<br> Step 3: Add ChatGPT via Azure<br>Inside Power Virtual Agents, go to “Plugins” or “Skills”<br>Create a new Custom API Call<br>Paste your Azure OpenAI API endpoint and key<br>Tell the chatbot: “If user asks a general question, send it to ChatGPT and return the answer”<br> This allows your bot to use ChatGPT for natural, human-like responses — for example:<br>“What’s the best way to set up my VPN at home?”<br>Step 4: Connect Backend Systems (Optional)<br>Use Power Automate to:<br>Trigger a password reset<br>Open a support ticket<br>Send an email<br>No code needed — just drag-and-drop logic.<br>Step 5: Deploy to Microsoft Teams<br>Go to the Publish tab in Power Virtual Agents<br>Click Microsoft Teams Integration<br>Choose who can access the bot (all users or specific teams)</p>
+                <p><strong>Benefits:</strong></p><p>Reduces first-level support ticket volume by up to 40–60%.</p>
+                <p><strong>Preferred Tools:</strong> Microsoft Power Virtual Agents - AI Chatbot Platforms
+Microsoft Power Automate
+Azure Logic Apps
+Microsoft Teams
+Microsoft Azure Bot Framework
+Azure Cognitive Services (for language/sentiment)</p>
+                <p><strong>Owner:</strong> Vinay Venkatesh</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> AI-Driven Ticket Management </h2>
+        <div class="use-case" data-keywords="Auto-Categorization, Routing, Ticket Creation Bot Focuses on Ticket Automation & Workflow by using AI to automate ticket creation, categorization, and intelligent routing. Improves accuracy, reduces manual work, and accelerates resolution times. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Reduced manual effort<br><br>Faster ticket assignment<br><br>Improved accuracy<br><br>Better SLA compliance<br><br>Scalable support system<br><br>Enhanced user experience Microsoft Power Automate (workflow automation)
+
+Microsoft Power Virtual Agents (chatbot for ticket creation)
+
+Microsoft Teams (user interface for support)
+
+Microsoft Azure Cognitive Services (language understanding and classification)
+
+OpenAI GPT via Azure OpenAI (for intelligent language-based automation) Dinesh Rajantha">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Auto-Categorization, Routing, Ticket Creation Bot</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Focuses on Ticket Automation & Workflow by using AI to automate ticket creation, categorization, and intelligent routing. Improves accuracy, reduces manual work, and accelerates resolution times.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Reduced manual effort<br><br>Faster ticket assignment<br><br>Improved accuracy<br><br>Better SLA compliance<br><br>Scalable support system<br><br>Enhanced user experience</p>
+                <p><strong>Preferred Tools:</strong> Microsoft Power Automate (workflow automation)
+
+Microsoft Power Virtual Agents (chatbot for ticket creation)
+
+Microsoft Teams (user interface for support)
+
+Microsoft Azure Cognitive Services (language understanding and classification)
+
+OpenAI GPT via Azure OpenAI (for intelligent language-based automation)</p>
+                <p><strong>Owner:</strong> Dinesh Rajantha</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> AI-Powered Security Support </h2>
+        <div class="use-case" data-keywords="Password Reset & Spam Detection Focuses on Security & Identity Automation using AI chatbots to manage password resets and spam email identification. Reduces IT workload, enhances response times, and improves security posture. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Reduced IT support workload<br><br>Faster response times<br><br>Enhanced security<br><br>Improved user experience<br><br>Consistent, scalable operations<br><br>24/7 availability Microsoft Power Virtual Agents (password reset chatbot)
+
+Microsoft Azure Active Directory (identity and access management)
+
+Microsoft Defender for Office 365 (spam & threat detection)
+
+Microsoft Graph API (secure M365 integration)
+
+OpenAI GPT via Azure OpenAI (for natural language processing and user interaction) Dinesh Rajantha">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Password Reset & Spam Detection</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Focuses on Security & Identity Automation using AI chatbots to manage password resets and spam email identification. Reduces IT workload, enhances response times, and improves security posture.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Reduced IT support workload<br><br>Faster response times<br><br>Enhanced security<br><br>Improved user experience<br><br>Consistent, scalable operations<br><br>24/7 availability</p>
+                <p><strong>Preferred Tools:</strong> Microsoft Power Virtual Agents (password reset chatbot)
+
+Microsoft Azure Active Directory (identity and access management)
+
+Microsoft Defender for Office 365 (spam & threat detection)
+
+Microsoft Graph API (secure M365 integration)
+
+OpenAI GPT via Azure OpenAI (for natural language processing and user interaction)</p>
+                <p><strong>Owner:</strong> Dinesh Rajantha</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="Password Reset & Spam Detection This initiative focuses on Security & Identity Automation by leveraging AI-powered chatbots to handle routine security tasks such as password resets and spam email identification. Aimed at enhancing general IT support and strengthening security measures, the solution reduces manual workload, accelerates response times, and ensures consistent handling of common security issues.  The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  1. Reduced IT Support Workload: <br><br>   Automating routine tasks like password resets minimizes the volume of repetitive support tickets, allowing IT teams to focus on higher-value activities. <br><br>2. Faster Response Times: <br><br>   Chatbots provide immediate assistance, significantly decreasing the time required to resolve common security issues for end-users. <br><br>3. Enhanced Security: <br><br>   Automated spam detection and secure identity management help mitigate potential threats quickly and accurately, reducing the risk of human error. <br><br>4. Improved User Experience: <br><br>   Employees receive quicker resolutions to security-related problems, leading to greater satisfaction and reduced downtime. <br><br>5. Consistent and Scalable Operations: <br><br>   Automation ensures uniform handling of tasks across the organization and scales easily with increased user demand or complexity. <br><br>6. 24/7 Availability: <br><br>   AI-powered chatbots can operate continuously without breaks, ensuring support is available around the clock.  Chat GPT 
+
+Microsoft Power Virtual Agents (Integrates with Microsoft 365 and Azure AD, perfect for IT and security tasks.)  
+
+Microsoft Defender for Office 365 
+
+Proofpoint or Mimecast  Shehan Nanayakkara">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Password Reset & Spam Detection</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>This initiative focuses on Security & Identity Automation by leveraging AI-powered chatbots to handle routine security tasks such as password resets and spam email identification. Aimed at enhancing general IT support and strengthening security measures, the solution reduces manual workload, accelerates response times, and ensures consistent handling of common security issues. </p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>1. Reduced IT Support Workload: <br><br>   Automating routine tasks like password resets minimizes the volume of repetitive support tickets, allowing IT teams to focus on higher-value activities. <br><br>2. Faster Response Times: <br><br>   Chatbots provide immediate assistance, significantly decreasing the time required to resolve common security issues for end-users. <br><br>3. Enhanced Security: <br><br>   Automated spam detection and secure identity management help mitigate potential threats quickly and accurately, reducing the risk of human error. <br><br>4. Improved User Experience: <br><br>   Employees receive quicker resolutions to security-related problems, leading to greater satisfaction and reduced downtime. <br><br>5. Consistent and Scalable Operations: <br><br>   Automation ensures uniform handling of tasks across the organization and scales easily with increased user demand or complexity. <br><br>6. 24/7 Availability: <br><br>   AI-powered chatbots can operate continuously without breaks, ensuring support is available around the clock. </p>
+                <p><strong>Preferred Tools:</strong> Chat GPT 
+
+Microsoft Power Virtual Agents (Integrates with Microsoft 365 and Azure AD, perfect for IT and security tasks.)  
+
+Microsoft Defender for Office 365 
+
+Proofpoint or Mimecast </p>
+                <p><strong>Owner:</strong> Shehan Nanayakkara</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> AI-Powered Sentiment & Feedback Analysis for Enhanced Support Quality </h2>
+        <div class="use-case" data-keywords="AI-Powered Sentiment & Feedback Analysis for Enhanced Support Quality This initiative leverages AI-driven sentiment and feedback analysis to enhance the quality of IT support and overall customer experience. By analyzing user interactions and feedback, the solution identifies key sentiment trends, highlights areas for improvement, and enables data-driven quality scoring. The project aims to support continuous service optimization through actionable insights, ensuring more empathetic, effective, and responsive support delivery. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  1.Improved user Experience <br><br>   AI-powered analysis helps identify user pain points and satisfaction drivers, enabling tailored responses and a more empathetic support experience. <br><br>2.Enhanced Support Quality <br><br>   Continuous monitoring and scoring of support interactions ensure consistent service quality, highlighting both strengths and areas needing improvement. <br><br>3. Data-Driven Decision Making <br><br>   Real-time sentiment insights empower support teams to prioritize actions based on user emotion trends and feedback data. <br><br>4. Proactive Issue Resolution <br><br>   Early detection of negative sentiment or recurring issues allows teams to address concerns before they escalate, reducing churn and increasing satisfaction. <br><br>5. Performance Benchmarking <br><br>   Quality scoring metrics provide a clear framework for evaluating individual and team performance, supporting coaching and development initiatives. <br><br>6. Operational Efficiency <br><br>   Automating feedback analysis reduces manual effort, speeds up insight generation, and enables faster strategic responses.  Power BI / Tableau – For building dashboards and visualizing sentiment trends and support performance. 
+
+Microsoft Azure Text Analytics – Offers sentiment analysis as part of Azure Cognitive Services. 
+
+  Shehan Nanayakkara">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> AI-Powered Sentiment & Feedback Analysis for Enhanced Support Quality</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>This initiative leverages AI-driven sentiment and feedback analysis to enhance the quality of IT support and overall customer experience. By analyzing user interactions and feedback, the solution identifies key sentiment trends, highlights areas for improvement, and enables data-driven quality scoring. The project aims to support continuous service optimization through actionable insights, ensuring more empathetic, effective, and responsive support delivery.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>1.Improved user Experience <br><br>   AI-powered analysis helps identify user pain points and satisfaction drivers, enabling tailored responses and a more empathetic support experience. <br><br>2.Enhanced Support Quality <br><br>   Continuous monitoring and scoring of support interactions ensure consistent service quality, highlighting both strengths and areas needing improvement. <br><br>3. Data-Driven Decision Making <br><br>   Real-time sentiment insights empower support teams to prioritize actions based on user emotion trends and feedback data. <br><br>4. Proactive Issue Resolution <br><br>   Early detection of negative sentiment or recurring issues allows teams to address concerns before they escalate, reducing churn and increasing satisfaction. <br><br>5. Performance Benchmarking <br><br>   Quality scoring metrics provide a clear framework for evaluating individual and team performance, supporting coaching and development initiatives. <br><br>6. Operational Efficiency <br><br>   Automating feedback analysis reduces manual effort, speeds up insight generation, and enables faster strategic responses. </p>
+                <p><strong>Preferred Tools:</strong> Power BI / Tableau – For building dashboards and visualizing sentiment trends and support performance. 
+
+Microsoft Azure Text Analytics – Offers sentiment analysis as part of Azure Cognitive Services. 
+
+ </p>
+                <p><strong>Owner:</strong> Shehan Nanayakkara</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> Communication & Accessibility </h2>
+        <div class="use-case" data-keywords="Real-Time Content Translation in Assyst for Multilingual Support Integrate AI translation capabilities within Assyst to automatically translate ticket content, comments, and knowledge base (KB) articles. When users or support agents log or view a ticket in a different language, the AI detects the language and provides an inline translated version in the user's or agent's preferred language.  The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Enables seamless communication between support agents and end users across different geographies. <br><br>Reduces delays caused by manual translation or misunderstandings. <br><br>Promotes consistent and high-quality service by making solutions accessible to all users, regardless of the language. Azure Cognitive Services (Translator) – Native Microsoft for integration, real-time translation, and supports over 100 languages. 
+
+Google Cloud Translation API – High accuracy, widely supported enterprise systems. 
+
+Amazon Translate – Real-time, scalable neural machine translation, integrates easily into backend workflows.  Abishek Fernando">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Real-Time Content Translation in Assyst for Multilingual Support</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Integrate AI translation capabilities within Assyst to automatically translate ticket content, comments, and knowledge base (KB) articles. When users or support agents log or view a ticket in a different language, the AI detects the language and provides an inline translated version in the user's or agent's preferred language. </p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Enables seamless communication between support agents and end users across different geographies. <br><br>Reduces delays caused by manual translation or misunderstandings. <br><br>Promotes consistent and high-quality service by making solutions accessible to all users, regardless of the language.</p>
+                <p><strong>Preferred Tools:</strong> Azure Cognitive Services (Translator) – Native Microsoft for integration, real-time translation, and supports over 100 languages. 
+
+Google Cloud Translation API – High accuracy, widely supported enterprise systems. 
+
+Amazon Translate – Real-time, scalable neural machine translation, integrates easily into backend workflows. </p>
+                <p><strong>Owner:</strong> Abishek Fernando</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> MIM and Problem Management </h2>
+        <div class="use-case" data-keywords="AI Co-Pilot for Bridge Calls During major incidents, Incident Managers are required to manage the bridge, communicate with stakeholders, and take notes at the same time. This leads to missed updates, unclear action items, and poor post-call documentation.  The AI Co-Pilot joins the bridge call as a virtual assistant. It listens to the conversation, transcribes everything in real-time, identifies speakers, capture all investigation chronology, highlights key decisions, captures action items with timestamps and owners, and finally sends a structured summary to Major Incident manager to cross check and re verify after the call ends.  Reduces manual effort, improves the quality of documentation, ensures no critical point is missed, and accelerates RCA and learning post-incident.  N/A Saugat Shaw">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> AI Co-Pilot for Bridge Calls</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>During major incidents, Incident Managers are required to manage the bridge, communicate with stakeholders, and take notes at the same time. This leads to missed updates, unclear action items, and poor post-call documentation. </p>
+                <p><strong>AI Solution:</strong></p><p>The AI Co-Pilot joins the bridge call as a virtual assistant. It listens to the conversation, transcribes everything in real-time, identifies speakers, capture all investigation chronology, highlights key decisions, captures action items with timestamps and owners, and finally sends a structured summary to Major Incident manager to cross check and re verify after the call ends. </p>
+                <p><strong>Benefits:</strong></p><p>Reduces manual effort, improves the quality of documentation, ensures no critical point is missed, and accelerates RCA and learning post-incident. </p>
+                <p><strong>Preferred Tools:</strong> N/A</p>
+                <p><strong>Owner:</strong> Saugat Shaw</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="Auto-Stakeholder Tagging & Bridge Creation When a major incident is declared, the on-call engineer often struggle  identifying and inviting the right stakeholders. Incorrect or delayed tagging causes confusion and resolution delays.  The AI system reads the incident details (from monitoring or ITSM tools), matches it against historical stakeholder mappings, and automatically creates a bridge (Teams/Zoom), names it properly, and after confirmation from MIM it will send the invite Reduces bridge setup time, ensures accurate stakeholder involvement, and cuts down Mean Time to Resolution (MTTR) N/A Saugat Shaw">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Auto-Stakeholder Tagging & Bridge Creation</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>When a major incident is declared, the on-call engineer often struggle  identifying and inviting the right stakeholders. Incorrect or delayed tagging causes confusion and resolution delays. </p>
+                <p><strong>AI Solution:</strong></p><p>The AI system reads the incident details (from monitoring or ITSM tools), matches it against historical stakeholder mappings, and automatically creates a bridge (Teams/Zoom), names it properly, and after confirmation from MIM it will send the invite</p>
+                <p><strong>Benefits:</strong></p><p>Reduces bridge setup time, ensures accurate stakeholder involvement, and cuts down Mean Time to Resolution (MTTR)</p>
+                <p><strong>Preferred Tools:</strong> N/A</p>
+                <p><strong>Owner:</strong> Saugat Shaw</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="Auto-Comms Bot for Stakeholder Updates During high-severity incidents, the Incident Manager has to send regular updates to stakeholders. This is time-consuming, stressful, and error-prone.  An AI-powered bot listens to bridge conversations, monitors action item progress, and generates real-time summaries or 30-minutely updates. These are formatted and ready to send via email, Slack, or MS Teams.  Improves communication accuracy, keeps stakeholders in sync without adding burden on the IM, and builds trust in incident handling processes.  N/A Saugat Shaw">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Auto-Comms Bot for Stakeholder Updates</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>During high-severity incidents, the Incident Manager has to send regular updates to stakeholders. This is time-consuming, stressful, and error-prone. </p>
+                <p><strong>AI Solution:</strong></p><p>An AI-powered bot listens to bridge conversations, monitors action item progress, and generates real-time summaries or 30-minutely updates. These are formatted and ready to send via email, Slack, or MS Teams. </p>
+                <p><strong>Benefits:</strong></p><p>Improves communication accuracy, keeps stakeholders in sync without adding burden on the IM, and builds trust in incident handling processes. </p>
+                <p><strong>Preferred Tools:</strong> N/A</p>
+                <p><strong>Owner:</strong> Saugat Shaw</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="RCA Suggestion Post-Incident Root Cause Analysis is often repetitive and delayed because it requires manual correlation of incident data, logs, and history.  After incident resolution, the AI system analyzes related data, compares it with past incidents, and automatically suggests probable root causes, corrective actions, and related KB articles or Known Error Records (KERs). Speeds up RCA, improves accuracy, and reduces repeated effort by leveraging historical learning.  N/A Saugat Shaw">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> RCA Suggestion Post-Incident</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Root Cause Analysis is often repetitive and delayed because it requires manual correlation of incident data, logs, and history. </p>
+                <p><strong>AI Solution:</strong></p><p>After incident resolution, the AI system analyzes related data, compares it with past incidents, and automatically suggests probable root causes, corrective actions, and related KB articles or Known Error Records (KERs).</p>
+                <p><strong>Benefits:</strong></p><p>Speeds up RCA, improves accuracy, and reduces repeated effort by leveraging historical learning. </p>
+                <p><strong>Preferred Tools:</strong> N/A</p>
+                <p><strong>Owner:</strong> Saugat Shaw</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="Auto-Proactive Problem Creation (Problem Management)  Repeated low-severity incidents often go unnoticed as related, causing delays in identifying underlying problems. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Prevents future major incidents by catching root causes early, reducing ticket noise and service disruption.  N/A Saugat Shaw">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Auto-Proactive Problem Creation (Problem Management) </h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Repeated low-severity incidents often go unnoticed as related, causing delays in identifying underlying problems.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Prevents future major incidents by catching root causes early, reducing ticket noise and service disruption. </p>
+                <p><strong>Preferred Tools:</strong> N/A</p>
+                <p><strong>Owner:</strong> Saugat Shaw</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> Meeting Room Support </h2>
+        <div class="use-case" data-keywords="AI-Powered Visual and Voice Support AI assists users in meeting rooms with troubleshooting and setup support through:<br><br>1. Image recognition of error messages or hardware issues<br><br>2. QR-code-accessed smart guides<br><br>3. Voice-guided step-by-step instructions<br> Image Analysis<br>Users capture images of screen or projector issues.<br>AI detects the problem using image classification and OCR, and suggests fixes.<br><br>QR Code Guide<br>Each room displays a unique QR code linked to a dynamic help guide.<br>AI presents equipment diagrams, input settings, and walk-through instructions.<br><br>Voice Narration<br>A voice assistant (via tablet or speaker) provides spoken instructions or executes actions like switching input sources or joining a video call.<br><br>Context Awareness<br>AI adapts based on room configuration, calendar events, and connected hardware.<br><br>Ticket Escalation<br>If the issue can't be resolved, AI logs a detailed ticket with screenshots and system context to IT.<br><br>Feedback Loop<br>Logs common problems and solutions to refine the assistant over time.<br><br>Pilot and Scale<br>Begin with a small number of rooms, assess usage, and expand gradually. User Empowerment: Enables non-technical users to resolve issues independently<br><br>Reduced IT Load: Decreases recurring AV-related support requests<br><br>Consistency: Standardizes support across all meeting spaces<br><br>Proactive Support: Fixes or prevents common errors in real time<br><br>Faster Resolutions: Reduces meeting delays caused by tech issues Visual Recognition & OCR
+
+▪Google Vision API / Microsoft Computer Vision
+
+▪OpenCV / Tesseract OCR
+
+Voice and Chat AI
+
+▪OpenAI GPT + Whisper
+
+▪Azure Cognitive Services (Speech, QnA Maker)
+
+QR Code and Web App Interface
+
+▪React mobile apps
+
+▪Hosted web guides with dynamic room metadata
+
+Backend Integration
+
+▪Microsoft Graph API (for Teams & Outlook)
+
+▪Auto-generate a pre-filled ticket to OSCA via API or form submission.
+Include:Room name,Screenshot/image,Error type or inferred root cause,Steps already taken (via AI)
+ Thamindu">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> AI-Powered Visual and Voice Support</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>AI assists users in meeting rooms with troubleshooting and setup support through:<br><br>1. Image recognition of error messages or hardware issues<br><br>2. QR-code-accessed smart guides<br><br>3. Voice-guided step-by-step instructions<br></p>
+                <p><strong>AI Solution:</strong></p><p>Image Analysis<br>Users capture images of screen or projector issues.<br>AI detects the problem using image classification and OCR, and suggests fixes.<br><br>QR Code Guide<br>Each room displays a unique QR code linked to a dynamic help guide.<br>AI presents equipment diagrams, input settings, and walk-through instructions.<br><br>Voice Narration<br>A voice assistant (via tablet or speaker) provides spoken instructions or executes actions like switching input sources or joining a video call.<br><br>Context Awareness<br>AI adapts based on room configuration, calendar events, and connected hardware.<br><br>Ticket Escalation<br>If the issue can't be resolved, AI logs a detailed ticket with screenshots and system context to IT.<br><br>Feedback Loop<br>Logs common problems and solutions to refine the assistant over time.<br><br>Pilot and Scale<br>Begin with a small number of rooms, assess usage, and expand gradually.</p>
+                <p><strong>Benefits:</strong></p><p>User Empowerment: Enables non-technical users to resolve issues independently<br><br>Reduced IT Load: Decreases recurring AV-related support requests<br><br>Consistency: Standardizes support across all meeting spaces<br><br>Proactive Support: Fixes or prevents common errors in real time<br><br>Faster Resolutions: Reduces meeting delays caused by tech issues</p>
+                <p><strong>Preferred Tools:</strong> Visual Recognition & OCR
+
+▪Google Vision API / Microsoft Computer Vision
+
+▪OpenCV / Tesseract OCR
+
+Voice and Chat AI
+
+▪OpenAI GPT + Whisper
+
+▪Azure Cognitive Services (Speech, QnA Maker)
+
+QR Code and Web App Interface
+
+▪React mobile apps
+
+▪Hosted web guides with dynamic room metadata
+
+Backend Integration
+
+▪Microsoft Graph API (for Teams & Outlook)
+
+▪Auto-generate a pre-filled ticket to OSCA via API or form submission.
+Include:Room name,Screenshot/image,Error type or inferred root cause,Steps already taken (via AI)
+</p>
+                <p><strong>Owner:</strong> Thamindu</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> Proactive Device Monitoring & Alerts </h2>
+        <div class="use-case" data-keywords=" Predictive Maintenance for User Devices  AI monitors health of laptops, desktops, and peripherals for early signs of:<br><br>SSD failure<br><br>Battery degradation<br><br>Overheating 1) Define Scope & Devices : Select device types (e.g., laptops, desktops) and metrics to monitor (SSD health, battery, thermals). Identify tools available like Intune or device-specific software.<br>2) Enable Telemetry Collection : Collect device performance data using tools like Microsoft Intune, PowerShell scripts, or vendor utilities. Store data in Azure Log Analytics, Splunk, etc.<br>3) Build AI/ML Model: Start with rule-based alerts, then use historical data to train ML models for predictive alerts. Use Python (Scikit-learn), Azure ML, etc.<br>4) Alerting & Dashboarding: Set up alerts via Power Automate or Logic Apps. Build dashboards in Power BI or Grafana to visualize device health and trends.<br>5) Automated Remediation: Implement automated fixes like scheduled updates, cleanup tasks, and user alerts for impending failures.<br>6) Pilot and Scale: Start with a small pilot group, assess results, and expand the solution across the full device fleet.<br>7) Security & Compliance: Ensure data privacy and security by using encrypted channels and adhering to InfoSec policies.<br><br><br><br><br> 1. Device Uptime : Prevents unplanned breakdowns<br>2. IT Efficiency : Reduces ticket volume & improves triage<br>3. Cost Management : Cuts down repair, downtime & replacements<br>4. User Satisfaction : Minimizes disruptions and boosts trust<br>5. Data & Insights : Enables smarter forecasting & planning<br>6. Risk Mitigation : Prevents data loss and audit issues Endpoint Monitoring & Telemetry Collection
+1) Microsoft Intune + Endpoint Analytics
+2)  Dell Command Suite 
+3) Windows Management Instrumentation (WMI) + PowerShell
+
+Log Aggregation & Storage
+1) Azure Log Analytics
+2) Splunk / ELK Stack (Elasticsearch, Logstash, Kibana)
+3) AI/ML Model Development
+
+AI/ML Model Development
+1) Azure Machine Learning / Power BI AI
+2) Python (Scikit-learn, XGBoost, TensorFlow)
+
+Dashboards & Visualization
+1) Microsoft Power BI
+2) Grafana
+
+Automation & Alerts
+1) Power Automate / Azure Logic Apps
+2) OSCA to create Auto tickets/Incidents 
+
+Optional Add-ons
+1) OpenHardwareMonitor CLI: Pull CPU, GPU, fan, and temp data
+2) BatteryReport (Windows): Battery health via powercfg command
+3) Nagios / Zabbix: Lightweight health monitoring Vinay Venkatesh">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i>  Predictive Maintenance for User Devices</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p> AI monitors health of laptops, desktops, and peripherals for early signs of:<br><br>SSD failure<br><br>Battery degradation<br><br>Overheating</p>
+                <p><strong>AI Solution:</strong></p><p>1) Define Scope & Devices : Select device types (e.g., laptops, desktops) and metrics to monitor (SSD health, battery, thermals). Identify tools available like Intune or device-specific software.<br>2) Enable Telemetry Collection : Collect device performance data using tools like Microsoft Intune, PowerShell scripts, or vendor utilities. Store data in Azure Log Analytics, Splunk, etc.<br>3) Build AI/ML Model: Start with rule-based alerts, then use historical data to train ML models for predictive alerts. Use Python (Scikit-learn), Azure ML, etc.<br>4) Alerting & Dashboarding: Set up alerts via Power Automate or Logic Apps. Build dashboards in Power BI or Grafana to visualize device health and trends.<br>5) Automated Remediation: Implement automated fixes like scheduled updates, cleanup tasks, and user alerts for impending failures.<br>6) Pilot and Scale: Start with a small pilot group, assess results, and expand the solution across the full device fleet.<br>7) Security & Compliance: Ensure data privacy and security by using encrypted channels and adhering to InfoSec policies.<br><br><br><br><br></p>
+                <p><strong>Benefits:</strong></p><p>1. Device Uptime : Prevents unplanned breakdowns<br>2. IT Efficiency : Reduces ticket volume & improves triage<br>3. Cost Management : Cuts down repair, downtime & replacements<br>4. User Satisfaction : Minimizes disruptions and boosts trust<br>5. Data & Insights : Enables smarter forecasting & planning<br>6. Risk Mitigation : Prevents data loss and audit issues</p>
+                <p><strong>Preferred Tools:</strong> Endpoint Monitoring & Telemetry Collection
+1) Microsoft Intune + Endpoint Analytics
+2)  Dell Command Suite 
+3) Windows Management Instrumentation (WMI) + PowerShell
+
+Log Aggregation & Storage
+1) Azure Log Analytics
+2) Splunk / ELK Stack (Elasticsearch, Logstash, Kibana)
+3) AI/ML Model Development
+
+AI/ML Model Development
+1) Azure Machine Learning / Power BI AI
+2) Python (Scikit-learn, XGBoost, TensorFlow)
+
+Dashboards & Visualization
+1) Microsoft Power BI
+2) Grafana
+
+Automation & Alerts
+1) Power Automate / Azure Logic Apps
+2) OSCA to create Auto tickets/Incidents 
+
+Optional Add-ons
+1) OpenHardwareMonitor CLI: Pull CPU, GPU, fan, and temp data
+2) BatteryReport (Windows): Battery health via powercfg command
+3) Nagios / Zabbix: Lightweight health monitoring</p>
+                <p><strong>Owner:</strong> Vinay Venkatesh</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> Resolution via AI + Knowledge Base </h2>
+        <div class="use-case" data-keywords="Auto-Suggest Knowledge Base Articles During Ticket Logging As users begin to log an issue in Assyst, AI analyzes the ticket subject and description in real time to recommend relevant KB articles. Suggestions appear before submission, prompting users to attempt self-resolution.  The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Reduces repetitive ticket submissions, empowers end-users with self-service, and improves first-contact resolution rates. M365 Copilot Abishek Fernando">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Auto-Suggest Knowledge Base Articles During Ticket Logging</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>As users begin to log an issue in Assyst, AI analyzes the ticket subject and description in real time to recommend relevant KB articles. Suggestions appear before submission, prompting users to attempt self-resolution. </p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Reduces repetitive ticket submissions, empowers end-users with self-service, and improves first-contact resolution rates.</p>
+                <p><strong>Preferred Tools:</strong> M365 Copilot</p>
+                <p><strong>Owner:</strong> Abishek Fernando</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="AI-Generated Walkthrough Videos for Known Issues AI scans historical tickets and generates short, step-by-step video tutorials for common problems (e.g., how to configure VPN, clear cache). Videos are embedded in KB articles or shared directly via Teams or email. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Reduces dependency on IT agents, increases engagement and comprehension, and supports faster issue resolution.  ChatGPT + Microsoft Stream Abishek Fernando">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> AI-Generated Walkthrough Videos for Known Issues</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>AI scans historical tickets and generates short, step-by-step video tutorials for common problems (e.g., how to configure VPN, clear cache). Videos are embedded in KB articles or shared directly via Teams or email.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Reduces dependency on IT agents, increases engagement and comprehension, and supports faster issue resolution. </p>
+                <p><strong>Preferred Tools:</strong> ChatGPT + Microsoft Stream</p>
+                <p><strong>Owner:</strong> Abishek Fernando</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="AI Chatbot for Visual Resolutions via Teams After a ticket is raised, users describe their issue in Teams. The AI chatbot parses the description, compares it against past tickets and KB entries using ML, and delivers a visual solution using adaptive cards, charts, or annotated steps powered by Power BI.  The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Enables rapid support without needing agent intervention, and improves user satisfaction with interactive, visual guidance. Teams Premium + Power BI Abishek Fernando">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> AI Chatbot for Visual Resolutions via Teams</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>After a ticket is raised, users describe their issue in Teams. The AI chatbot parses the description, compares it against past tickets and KB entries using ML, and delivers a visual solution using adaptive cards, charts, or annotated steps powered by Power BI. </p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Enables rapid support without needing agent intervention, and improves user satisfaction with interactive, visual guidance.</p>
+                <p><strong>Preferred Tools:</strong> Teams Premium + Power BI</p>
+                <p><strong>Owner:</strong> Abishek Fernando</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="Voice-Guided Troubleshooting via AI Assistant AI assistant narrates resolution steps to users in Teams or via mobile for hands-free troubleshooting. Users can hear the steps spoken aloud and optionally follow along with visual prompts. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Enhances accessibility, supports multitasking, and caters to auditory learners, reducing resolution time Power Virtual Agents + Azure Speech Services Abishek Fernando">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Voice-Guided Troubleshooting via AI Assistant</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>AI assistant narrates resolution steps to users in Teams or via mobile for hands-free troubleshooting. Users can hear the steps spoken aloud and optionally follow along with visual prompts.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Enhances accessibility, supports multitasking, and caters to auditory learners, reducing resolution time</p>
+                <p><strong>Preferred Tools:</strong> Power Virtual Agents + Azure Speech Services</p>
+                <p><strong>Owner:</strong> Abishek Fernando</p>
+            </div>
+        </div>
+        
+        <div class="use-case" data-keywords="Automated Email Resolutions for Known Issues Upon ticket creation, AI cross-checks the issue against a catalog of known problems. If a match is found, RPA sends a pre-approved solution to the user via email. The process waits for user confirmation before closing the ticket. The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers.  Speeds up resolution of frequent issues like cache clearing or password resets and eliminates the need for manual follow-up.  RPA + Power Automate Abishek Fernando">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> Automated Email Resolutions for Known Issues</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Upon ticket creation, AI cross-checks the issue against a catalog of known problems. If a match is found, RPA sends a pre-approved solution to the user via email. The process waits for user confirmation before closing the ticket.</p>
+                <p><strong>AI Solution:</strong></p><p>The AI observes patterns across incidents — if multiple similar ones occur over a few days/weeks/months, it clusters them and auto-creates mail to problem management team. It will also suggest potential root causes and suggest the right resolver team to Problem Managers. </p>
+                <p><strong>Benefits:</strong></p><p>Speeds up resolution of frequent issues like cache clearing or password resets and eliminates the need for manual follow-up. </p>
+                <p><strong>Preferred Tools:</strong> RPA + Power Automate</p>
+                <p><strong>Owner:</strong> Abishek Fernando</p>
+            </div>
+        </div>
+        </div><div class="topic"><h2><i class="fas fa-lightbulb"></i> Software License Monitoring </h2>
+        <div class="use-case" data-keywords="License Monitoring, tracking, managing, and analyzing software installations and usage Software License Monitoring is the process of tracking, managing, and analyzing software installations and usage across an organization to ensure compliance with licensing agreements, avoid unnecessary costs, and optimize software investments.  Define Objectives<br>Set clear goals such as:<br>Reducing software costs<br>Avoiding overuse and non-compliance<br>Automating license tracking and reporting<br>Select an AI-Enabled License Monitoring Tool<br>Choose a tool that supports:<br>AI-based usage analytics<br>License optimization recommendations<br>Integration with IT systems<br>Examples:<br>Microsoft Intune + Power BI<br>Discover Installed Software<br>Deploy agents or use scanning tools to:<br>Detect all installed software across endpoints<br>Match installations with existing license entitlements<br>Enable Usage Monitoring<br>Track:<br>Who is using which software<br>How often and for how long<br>Trends of usage per user or department<br>AI will analyze usage patterns to:<br>Identify unused or rarely used licenses<br>Suggest opportunities to consolidate or downgrade<br>Integrate with Business Systems<br>Connect AI tool to:<br>Procurement systems (for license purchase data)<br>HR systems (for employee joiners/leavers)<br>ITSM tools (for onboarding/offboarding automation)<br>Configure Rules, Alerts, and Automation<br>Set compliance thresholds and license policies<br>Enable AI to:<br>Trigger alerts for license misuse or expiry<br>Recommend reclaiming unused licenses<br>Auto-generate renewal reminders<br>Analyze Insights and Build Dashboards<br>Use built-in or custom dashboards (e.g., Power BI) to:<br>View real-time license usage<br>Forecast future license needs<br>Track compliance status by vendor/product<br>Take Action Based on AI Recommendations<br>Reclaim unused licenses for reassignment<br>Downgrade to lower-cost license tiers where applicable<br>Cancel unused subscriptions or optimize bundles<br> Conduct Internal Pilot<br>Test the solution with one business unit or software type<br>Validate data accuracy, recommendations, and user feedback<br>Roll Out Company-Wide<br>Expand implementation across departments<br>Train relevant IT staff and license owners<br>Review performance quarterly for continuous improvement Tracks and manages all software installations across the organization<br>Analyzes actual usage to ensure efficient license utilization<br><br>Ensures compliance with vendor licensing agreements<br><br>Helps avoid unnecessary software spending and over-provisioning<br><br>Identifies unused or underused licenses for reallocation or removal<br><br>Supports audit readiness by maintaining accurate license records<br><br>Enables smarter software procurement and renewal planning<br><br>Reduces risk of penalties due to license violations or overuse<br><br>Improves visibility and control over the organization’s software assets 1. License Discovery & Inventory Management 
+Microsoft Intune
+Snow License Manager
+ServiceNow Discovery
+Flexera One
+Lansweeper
+Ivanti IT Asset Management
+ManageEngine AssetExplorer
+2. AI-Powered License Analytics & Optimization
+ServiceNow SAM Pro
+Snow License Manager (with AI insights)
+Flexera One
+Scalable Software Asset Vision
+Zluri
+Snipe-IT
+3. Automation & Integration Tools
+Microsoft Power Automate
+Azure Logic Apps
+ServiceNow Flow Designer
+UiPath
+Zapier
+4. Visualization & Dashboarding
+Microsoft Power BI
+ServiceNow Performance Analytics
+Flexera Dashboards
+Grafana
+Tableau
+ 5. Compliance & Audit Tools
+Snow Compliance Engine
+ServiceNow Compliance Dashboards
+Flexera Compliance Manager
+Ivanti License Compliance
+6. AI/ML Capabilities
+Azure OpenAI + Power BI AI visuals
+ServiceNow Predictive Intelligence
+Flexera AI Recommendations
+Snow ML-based License Optimization Vinay Venkatesh">
+            <h3 onclick="toggleContent(this)"><i class="fas fa-cogs"></i> License Monitoring, tracking, managing, and analyzing software installations and usage</h3>
+            <div class="use-case-content">
+                <p><strong>Description:</strong></p><p>Software License Monitoring is the process of tracking, managing, and analyzing software installations and usage across an organization to ensure compliance with licensing agreements, avoid unnecessary costs, and optimize software investments. </p>
+                <p><strong>AI Solution:</strong></p><p>Define Objectives<br>Set clear goals such as:<br>Reducing software costs<br>Avoiding overuse and non-compliance<br>Automating license tracking and reporting<br>Select an AI-Enabled License Monitoring Tool<br>Choose a tool that supports:<br>AI-based usage analytics<br>License optimization recommendations<br>Integration with IT systems<br>Examples:<br>Microsoft Intune + Power BI<br>Discover Installed Software<br>Deploy agents or use scanning tools to:<br>Detect all installed software across endpoints<br>Match installations with existing license entitlements<br>Enable Usage Monitoring<br>Track:<br>Who is using which software<br>How often and for how long<br>Trends of usage per user or department<br>AI will analyze usage patterns to:<br>Identify unused or rarely used licenses<br>Suggest opportunities to consolidate or downgrade<br>Integrate with Business Systems<br>Connect AI tool to:<br>Procurement systems (for license purchase data)<br>HR systems (for employee joiners/leavers)<br>ITSM tools (for onboarding/offboarding automation)<br>Configure Rules, Alerts, and Automation<br>Set compliance thresholds and license policies<br>Enable AI to:<br>Trigger alerts for license misuse or expiry<br>Recommend reclaiming unused licenses<br>Auto-generate renewal reminders<br>Analyze Insights and Build Dashboards<br>Use built-in or custom dashboards (e.g., Power BI) to:<br>View real-time license usage<br>Forecast future license needs<br>Track compliance status by vendor/product<br>Take Action Based on AI Recommendations<br>Reclaim unused licenses for reassignment<br>Downgrade to lower-cost license tiers where applicable<br>Cancel unused subscriptions or optimize bundles<br> Conduct Internal Pilot<br>Test the solution with one business unit or software type<br>Validate data accuracy, recommendations, and user feedback<br>Roll Out Company-Wide<br>Expand implementation across departments<br>Train relevant IT staff and license owners<br>Review performance quarterly for continuous improvement</p>
+                <p><strong>Benefits:</strong></p><p>Tracks and manages all software installations across the organization<br>Analyzes actual usage to ensure efficient license utilization<br><br>Ensures compliance with vendor licensing agreements<br><br>Helps avoid unnecessary software spending and over-provisioning<br><br>Identifies unused or underused licenses for reallocation or removal<br><br>Supports audit readiness by maintaining accurate license records<br><br>Enables smarter software procurement and renewal planning<br><br>Reduces risk of penalties due to license violations or overuse<br><br>Improves visibility and control over the organization’s software assets</p>
+                <p><strong>Preferred Tools:</strong> 1. License Discovery & Inventory Management 
+Microsoft Intune
+Snow License Manager
+ServiceNow Discovery
+Flexera One
+Lansweeper
+Ivanti IT Asset Management
+ManageEngine AssetExplorer
+2. AI-Powered License Analytics & Optimization
+ServiceNow SAM Pro
+Snow License Manager (with AI insights)
+Flexera One
+Scalable Software Asset Vision
+Zluri
+Snipe-IT
+3. Automation & Integration Tools
+Microsoft Power Automate
+Azure Logic Apps
+ServiceNow Flow Designer
+UiPath
+Zapier
+4. Visualization & Dashboarding
+Microsoft Power BI
+ServiceNow Performance Analytics
+Flexera Dashboards
+Grafana
+Tableau
+ 5. Compliance & Audit Tools
+Snow Compliance Engine
+ServiceNow Compliance Dashboards
+Flexera Compliance Manager
+Ivanti License Compliance
+6. AI/ML Capabilities
+Azure OpenAI + Power BI AI visuals
+ServiceNow Predictive Intelligence
+Flexera AI Recommendations
+Snow ML-based License Optimization</p>
+                <p><strong>Owner:</strong> Vinay Venkatesh</p>
+            </div>
+        </div>
+        </div>
+</div>
+<script>
+    function toggleContent(header) {
+        const content = header.nextElementSibling;
+        content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+    }
+    window.onscroll = function() {
+        let scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+        document.getElementById("scrollBar").style.width = scrolled + "%";
+    };
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        document.querySelectorAll(".use-case").forEach(function (box) {
+            let keywords = box.getAttribute("data-keywords").toLowerCase();
+            box.style.display = keywords.includes(filter) ? "" : "none";
+        });
+    });
+    function toggleMembers() {
+        const list = document.getElementById("memberList");
+        list.style.display = list.style.display === "none" ? "block" : "none";
+    }
+</script>
+</body>
+</html>
